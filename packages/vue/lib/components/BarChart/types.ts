@@ -135,6 +135,10 @@ type BarChartPropsBase<T> = {
    * If `true`, hide the y-axis.
    */
   hideYAxis?: boolean;
+  /**
+   * If `true`, displays value labels on each bar.
+   */
+  showLabels?: boolean;
 
   stackedGroupedSpacing?: number;
 };

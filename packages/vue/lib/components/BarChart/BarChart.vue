@@ -11,6 +11,7 @@ import {
   VisStackedBar,
   VisTooltip,
   VisXYContainer,
+  VisXYLabels,
 } from "@unovis/vue";
 
 import Tooltip from "../Tooltip.vue";
@@ -40,6 +41,7 @@ const props = withDefaults(defineProps<BarChartProps<T>>(), {
     props.data.length > 24 ? 24 / 4 : props.data.length - 1,
   hideTooltip: false,
   stackedGroupedSpacing: 0.1,
+  showLabels: false,
 });
 
 const slots = useSlots();
@@ -141,6 +143,7 @@ function generateTooltipContent(d: T): string {
         :bar-padding="barPadding ?? 0.2"
         :orientation="orientation ?? Orientation.Vertical"
       />
+      <slot name="labels"></slot>
       <VisAxis
         v-if="!hideXAxis"
         type="x"
