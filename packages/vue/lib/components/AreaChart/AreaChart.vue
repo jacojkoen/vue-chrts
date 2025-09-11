@@ -48,7 +48,9 @@ const slotWrapperRef = useTemplateRef<HTMLDivElement>("slotWrapper");
 const hoverValues = ref<T>();
 
 const colors = computed(() =>
-  Object.values(props.categories).map((c) => c.color)
+  Object.values(props.categories).map((c) => 
+    Array.isArray(c.color) ? c.color[0] : c.color
+  )
 );
 
 const markersSvgDefs = computed(() => {
@@ -81,9 +83,10 @@ const svgDefs = computed(() => {
 });
 
 function getAccessors(id: string): { y: NumericAccessor<T>; color: string } {
+  const categoryColor = props.categories[id]?.color;
   return {
     y: (d: T) => Number(d[id as keyof T]),
-    color: props.categories[id]?.color ?? DEFAULT_COLOR,
+    color: Array.isArray(categoryColor) ? categoryColor[0] : (categoryColor ?? DEFAULT_COLOR),
   };
 }
 

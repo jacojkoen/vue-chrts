@@ -32,7 +32,7 @@ enum CurveType {
 
 interface BulletLegendItemInterface {
   name: string | number;
-  color?: string;
+  color?: string | string[];
   className?: string;
   shape?: any;
   inactive?: boolean;
