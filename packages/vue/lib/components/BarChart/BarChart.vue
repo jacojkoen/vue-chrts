@@ -58,7 +58,10 @@ const yAxis: ComputedRef<((d: T) => T[keyof T])[]> = computed(() => {
   });
 });
 
-const color = (_: T, i: number) => Object.values(props.categories)[i]?.color;
+const color = (_: T, i: number) => {
+  const categoryColor = Object.values(props.categories)[i]?.color;
+  return Array.isArray(categoryColor) ? categoryColor[0] : categoryColor;
+};
 
 const stackedGroupedData = computed(
   () =>

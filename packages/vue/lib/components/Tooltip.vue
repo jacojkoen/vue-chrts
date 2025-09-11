@@ -41,7 +41,7 @@ const visibleEntries = computed(() => {
         style="width: 8px; height: 8px; border-radius: 4px; margin-right: 8px"
         :style="{
           backgroundColor: categories[key]?.color
-            ? categories[key].color
+            ? (Array.isArray(categories[key].color) ? categories[key].color[0] : categories[key].color)
             : `var(--vis-color${index})`,
         }"
       ></span>
