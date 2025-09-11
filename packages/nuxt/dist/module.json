@@ -1,0 +1,12 @@
+{
+  "name": "nuxt-charts",
+  "configKey": "nuxtCharts",
+  "compatibility": {
+    "nuxt": ">=3"
+  },
+  "version": "0.2.3",
+  "builder": {
+    "@nuxt/module-builder": "0.8.4",
+    "unbuild": "unknown"
+  }
+}
